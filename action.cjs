@@ -133,7 +133,7 @@ module.exports = async ({ github, context, inputs, actionPath }) => {
       owner: patch.owner,
       repo: patch.repo,
       debug,
-      models: options.models.split(' '),
+      models: options.models.split(/[\s,]+/).filter(Boolean),
       amplification: options.amplification,
       max_tokens: options.max_tokens,
       region: options.region,

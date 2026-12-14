@@ -113,6 +113,16 @@ Feature: action orchestrator
     When the action runs
     Then the OpenAI client was constructed with base url "https://input.example.com/v1"
 
+  Scenario: a comma separated openai_models input selects the first model
+    Given the action inputs:
+      """
+      {"openai_models": "model-a,model-b"}
+      """
+    When the action runs
+    Then it resolves to undefined
+    And chat request 1 used model "model-a" temperature 1.0 and max tokens 16384
+    And the puLL-Merge label was added
+
   Scenario: subtle mode updates the PR description instead of commenting
     Given the action inputs:
       """
