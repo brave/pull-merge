@@ -24,8 +24,9 @@ jobs:
           debug: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
-          # exercises the openai_base_url input; empty secret falls
-          # back to the default OpenAI endpoint
+          # exercises the openai_base_url and openai_models inputs;
+          # empty secrets fall back to the action defaults
           openai_base_url: ${{ secrets.OPENAI_BASE_URL }}
+          openai_models: ${{ secrets.OPENAI_MODELS }}
           region: us-west-2
           amplification: 0 # always trigger the action
