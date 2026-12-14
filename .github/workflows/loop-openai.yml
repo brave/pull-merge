@@ -1,10 +1,6 @@
 name: loop openai
-# Disabled: OpenAI org has no credits (insufficient_quota) — every run fails
-# regardless of code. Re-enable once billing is restored.
 on:
   pull_request:
-    branches-ignore:
-      - '**'
 permissions:
   contents: read
   id-token: write
@@ -28,5 +24,9 @@ jobs:
           debug: true
           github_token: ${{ secrets.GITHUB_TOKEN }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          # exercises the openai_base_url and openai_models inputs;
+          # empty secrets fall back to the action defaults
+          openai_base_url: ${{ secrets.OPENAI_BASE_URL }}
+          openai_models: ${{ secrets.OPENAI_MODELS }}
           region: us-west-2
           amplification: 0 # always trigger the action

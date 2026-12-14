@@ -4,7 +4,7 @@ import { encoding_for_model, get_encoding } from 'tiktoken'
 import { SYSTEM_PROMPT, TRIVIAL_PATCH_TOKENS, outputTokenLimit, explainPatchHelper } from './utils.js'
 
 export default async function explainPatch ({
-  apiKey, patchBody, owner, repo,
+  apiKey, base_url, patchBody, owner, repo,
   models = ['gpt-5.3-codex'],
   system = SYSTEM_PROMPT,
   max_tokens = 16384,
@@ -18,7 +18,9 @@ export default async function explainPatch ({
   headSha = null
 }) {
   max_tokens = Number(max_tokens)
-  const openai = new OpenAI({ apiKey })
+  // pass the base url only when set; the SDK falls back to the
+  // official endpoint (or OPENAI_BASE_URL) when the key is absent
+  const openai = new OpenAI({ apiKey, ...(base_url ? { baseURL: base_url } : {}) })
 
   return await explainPatchHelper(
     patchBody, owner, repo, models, debug,

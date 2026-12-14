@@ -80,7 +80,7 @@ export function parseReviewedCommit (body) {
 }
 
 export async function explainPatchHelper (patchBody, owner, repo, models, debug, getResponse, headSha = null) {
-  models = Array.isArray(models) ? models : models.split(' ')
+  models = Array.isArray(models) ? models : models.split(/[\s,]+/).filter(Boolean)
 
   let model = null
   let response = null

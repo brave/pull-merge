@@ -15,6 +15,7 @@ async function callOpenAI (world) {
       repo: world.repo,
       models: world.models ?? ['test-model'],
       ...(world.maxTokens ? { max_tokens: world.maxTokens } : {}),
+      ...(world.baseUrl ? { base_url: world.baseUrl } : {}),
       amplification: world.amplification ?? 2,
       include_diff: world.includeDiff ?? false,
       debug: world.debug ?? false,
@@ -32,6 +33,10 @@ Given('the patch tokenizes to {int} tokens', function (count) {
 
 Given('max tokens {int}', function (maxTokens) {
   this.maxTokens = maxTokens
+})
+
+Given('the base url is {string}', function (baseUrl) {
+  this.baseUrl = baseUrl
 })
 
 Given('the model is unknown to tiktoken', function () {
@@ -150,6 +155,12 @@ Then('the OpenAI client was constructed with api key {string}', function (apiKey
   const args = mockState().openai.constructorArgs
   expect(args).to.have.lengthOf(1)
   expect(args[0]).to.deep.equal({ apiKey })
+})
+
+Then('the OpenAI client was constructed with api key {string} and base url {string}', function (apiKey, baseURL) {
+  const args = mockState().openai.constructorArgs
+  expect(args).to.have.lengthOf(1)
+  expect(args[0]).to.deep.equal({ apiKey, baseURL })
 })
 
 Then('the chat response was logged', function () {
