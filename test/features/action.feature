@@ -83,6 +83,36 @@ Feature: action orchestrator
     Then 1 stream call was made
     And stream request 1 used model "claude-opus-5-5" temperature 1.0 and max tokens 16384
 
+  Scenario: the openai_base_url input reaches the OpenAI client
+    Given the action inputs:
+      """
+      {"openai_base_url": "https://llm.example.com/v1"}
+      """
+    When the action runs
+    Then it resolves to undefined
+    And the OpenAI client was constructed with base url "https://llm.example.com/v1"
+    And the puLL-Merge label was added
+
+  Scenario: an empty openai_base_url input is dropped
+    Given the action inputs:
+      """
+      {"openai_base_url": ""}
+      """
+    When the action runs
+    Then the OpenAI client was constructed with no base url
+
+  Scenario: the openai_base_url input overrides the config file
+    Given a config file ".github/pull-merge.json" containing:
+      """
+      {"openai_base_url": "https://config.example.com/v1"}
+      """
+    And the action inputs:
+      """
+      {"openai_base_url": "https://input.example.com/v1"}
+      """
+    When the action runs
+    Then the OpenAI client was constructed with base url "https://input.example.com/v1"
+
   Scenario: subtle mode updates the PR description instead of commenting
     Given the action inputs:
       """

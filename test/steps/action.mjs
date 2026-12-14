@@ -120,6 +120,18 @@ Then('no labels were added', function () {
   expect(mockState().github.restCalls['issues.addLabels']).to.equal(undefined)
 })
 
+Then('the OpenAI client was constructed with base url {string}', function (baseURL) {
+  const args = mockState().openai.constructorArgs
+  expect(args).to.have.lengthOf(1)
+  expect(args[0].baseURL).to.equal(baseURL)
+})
+
+Then('the OpenAI client was constructed with no base url', function () {
+  const args = mockState().openai.constructorArgs
+  expect(args).to.have.lengthOf(1)
+  expect(args[0]).to.not.have.property('baseURL')
+})
+
 Then('a comment was created containing {string}', function (fragment) {
   const calls = mockState().github.restCalls['issues.createComment']
   expect(calls).to.have.lengthOf(1)

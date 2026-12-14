@@ -29,6 +29,10 @@ inputs:
   openai_models:
     description: |
       selection of models to use for the openai endpoint
+  openai_base_url:
+    description: |
+      Base URL for the OpenAI endpoint. Defaults to the OpenAI API
+    required: false
   anthropic_models:
     description: |
       selection of models to use for the anthropic endpoint

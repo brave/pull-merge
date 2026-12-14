@@ -128,6 +128,7 @@ module.exports = async ({ github, context, inputs, actionPath }) => {
 
     const explainPatchCb = async () => await explainPatch({
       apiKey: options.key,
+      base_url: options.openai_base_url,
       patchBody: filteredPatch,
       owner: patch.owner,
       repo: patch.repo,
