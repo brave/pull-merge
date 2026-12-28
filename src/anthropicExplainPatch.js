@@ -5,7 +5,7 @@ import { SYSTEM_PROMPT, TRIVIAL_PATCH_TOKENS, outputTokenLimit, explainPatchHelp
 /* eslint-disable camelcase */
 export default async function explainPatch ({
   apiKey, patchBody, owner, repo,
-  models = ['claude-opus-5-5'],
+  models = ['claude-opus-5-6'],
   system = SYSTEM_PROMPT,
   max_tokens = 16384,
   temperature = 1,
